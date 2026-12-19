@@ -48,8 +48,9 @@ public class PedidoPersonalizado {
         this.cliente = cliente;
         this.fechaEntrega = fechaEntrega;
         this.observaciones = observaciones;
+        this.estado = EstadoPedido.PENDIENTE;
     }
-
+    
     public void agregarDetalle(DetallePedido detalle) {
         detalles.add(detalle);
         detalle.setPedido(this);
