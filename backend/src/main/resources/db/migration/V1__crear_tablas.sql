@@ -35,7 +35,7 @@ CREATE TABLE pedido_personalizado (
     fecha_creacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     fecha_entrega DATE NOT NULL,
     estado VARCHAR(30) NOT NULL DEFAULT 'PENDIENTE'
-        CHECK (estado IN ('PENDIENTE', 'EN DISEÑO', 'EN PRODUCCIÓN', 'LISTO PARA ENTREGAR', 'ENTREGADO', 'CANCELADO')),
+        CHECK (estado IN ('PENDIENTE', 'EN_DISEÑO', 'EN_PRODUCCIÓN', 'LISTO_PARA_ENTREGAR', 'ENTREGADO', 'CANCELADO')),
     observaciones TEXT,
     precio_total NUMERIC(12, 2) NOT NULL DEFAULT 0.00 CHECK (precio_total >= 0),
     version BIGINT NOT NULL DEFAULT 0 --concurrencia optimista

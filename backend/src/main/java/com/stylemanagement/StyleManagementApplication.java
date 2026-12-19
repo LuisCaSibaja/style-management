@@ -1,4 +1,4 @@
-package com.stylemanagement.style_management;
+package com.stylemanagement;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
