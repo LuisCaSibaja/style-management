@@ -11,6 +11,8 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 
 //La etiqueta se usa para marcar una clase como un manejador de excepciones. 
 //la clase intercepta y transforme excepciones en respuestas HTTP, 
@@ -18,7 +20,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     
-    // HTTP 400 - Errores de validación campo por campo (Requisito #4)
+    // HTTP 400 errores de validación campo por campo (Requisito #4)
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<?> manejarValidaciones(MethodArgumentNotValidException ex) {
         Map<String, String> errores = new HashMap<>();
@@ -34,13 +36,13 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(body);
     }
 
-    // HTTP 404 - Recurso no encontrado
+    // HTTP 404 recurso no encontrado
     @ExceptionHandler(RecursoNoEncontradoException.class)
     public ResponseEntity<?> manejarNoEncontrado(RecursoNoEncontradoException ex) {
         return construirRespuesta(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
-    // HTTP 409 - Concurrencia optimista o cédula duplicada (Requisito #2)
+    // HTTP 409 concurrencia optimista o cédula duplicada (Requisito #2)
     @ExceptionHandler({ConflictoException.class, OptimisticLockingFailureException.class})
     public ResponseEntity<?> manejarConflicto(Exception ex) {
         return construirRespuesta(HttpStatus.CONFLICT, ex.getMessage());
@@ -53,5 +55,17 @@ public class GlobalExceptionHandler {
         body.put("error", status.getReasonPhrase());
         body.put("mensaje", mensaje);
         return ResponseEntity.status(status).body(body);
+    }
+
+    // HTTP 403 Sin permisos (ej. EMPLEADO intentando eliminar un producto)
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<?> manejarAccesoDenegado(AccessDeniedException ex) {
+        return construirRespuesta(HttpStatus.FORBIDDEN, "No tiene permisos para realizar esta acción.");
+    }
+
+    // HTTP 401 credenciales incorrectas
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<?> manejarNoAutenticado(AuthenticationException ex) {
+        return construirRespuesta(HttpStatus.UNAUTHORIZED, "Usuario o contraseña incorrectos.");
     }
 }

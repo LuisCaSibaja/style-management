@@ -3,7 +3,6 @@ package com.stylemanagement.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.stylemanagement.dto.ClienteDTO;
 import com.stylemanagement.dto.DetallePedidoDTO;
 import com.stylemanagement.dto.PedidoDTO;
 import com.stylemanagement.dto.PedidoResponse;
