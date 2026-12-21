@@ -11,7 +11,7 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+//import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -30,24 +30,25 @@ public class SegurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(AbstractHttpConfigurer::disable)
+            //.csrf(AbstractHttpConfigurer::disable)
+            .csrf(csrf -> csrf.disable())
             .cors(Customizer.withDefaults())
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
             .authorizeHttpRequests(auth -> auth
-                // Permitir preflight CORS y endpoints públicos
+                // preflight CORS y endpoints públicos
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/api/auth/login", "/error").permitAll()
 
-                // Requisito #5: Solo ADMIN puede eliminar productos (EMPLEADO -> HTTP 403)
+                //requisito #5: Solo ADMIN  elimina productos 
                 .requestMatchers(HttpMethod.DELETE, "/api/productos/**").hasRole("ADMIN")
 
-                // Productos (GET/POST/PUT), Clientes y Pedidos: ADMIN y EMPLEADO
+                //productos (GET/POST/PUT/PATCH), Clientes y Pedidos con ADMIN y EMPLEADO
                 .requestMatchers("/api/productos/**", "/api/clientes/**", "/api/pedidos/**")
                     .hasAnyRole("ADMIN", "EMPLEADO")
 
-                // Cualquier otra ruta requiere autenticación
+                //otra ruta requiere autenticación
                 .anyRequest().authenticated()
             )
             .httpBasic(Customizer.withDefaults());
@@ -55,7 +56,7 @@ public class SegurityConfig {
         return http.build();
     }
 
-    // Codificador actual de contraseñas
+    //Codificador actual de contraseñas
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -67,7 +68,7 @@ public class SegurityConfig {
         return config.getAuthenticationManager();
     }
     
-    // Configuración CORS para Angular
+    //Configuración CORS para Angular
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
