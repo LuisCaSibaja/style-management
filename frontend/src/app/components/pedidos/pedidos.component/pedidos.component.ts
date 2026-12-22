@@ -4,11 +4,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PedidoService } from '../../../services/pedido.service';
-import { EstadoPedido, EstadoPedido, PedidoResponse } from '../../../models/pedido.models';
+import {EstadoPedido, PedidoResponse } from '../../../models/pedido.models';
 
 
 @Component({
   imports: [FormsModule, RouterLink],
+  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-pedidos.component',
   styleUrl: './pedidos.component.css',
@@ -37,6 +38,7 @@ export class PedidosComponent implements OnInit {
 
   cargarPedidos(pagina = 0): void {
     this.msgError.set(null);
+
     this.pedidoService.obtenerPedidosFiltrados({
       estado: this.filtroEstado,
       fechaEntrega: this.filtroFecha,
@@ -52,10 +54,13 @@ export class PedidosComponent implements OnInit {
       },
       error: () => this.msgError.set('Error al cargar pedidos.')
     });
+
   }
 
   cancelar(p: PedidoResponse): void {
-    if (!confirm(`¿Cancelar el pedido #${p.idPedido}?`)) return;
+    if (!confirm(`¿Cancelar el pedido #${p.idPedido}?`)) 
+      return;
+
     this.pedidoService.cancelar(p.idPedido, p.version).subscribe({
       next: () => this.cargarPedidos(this.paginaActual()),
       error: (err: HttpErrorResponse) => {
@@ -66,6 +71,7 @@ export class PedidosComponent implements OnInit {
         }
       }
     });
+
   }
 
 }

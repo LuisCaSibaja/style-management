@@ -1,1 +1,54 @@
-<p>pedido-form.component works!</p>
+<div style="padding:1.5rem; max-width:900px; margin:auto;">
+  <h2>{{ editandoId() ? 'Editar Pedido #' + editandoId() : 'Nuevo Pedido Personalizado' }}</h2>
+
+  @if (msgError()) { <p style="color:#b91c1c; font-weight:600;">{{ msgError() }}</p> }
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" style="display:flex; flex-direction:column; gap:1rem;">
+    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.75rem;">
+      <select formControlName="idCliente">
+        <option [ngValue]="null">Seleccione un cliente *</option>
+        @for (c of clientes(); track c.idCliente) {
+          <option [ngValue]="c.idCliente">{{ c.nombre }} ({{ c.cedula }})</option>
+        }
+      </select>
+
+      <input type="date" formControlName="fechaEntrega" />
+
+      @if (editandoId()) {
+        <select formControlName="estado">
+          @for (e of estados; track e) {
+            <option [value]="e">{{ e }}</option>
+          }
+        </select>
+      }
+
+      <input placeholder="Observaciones" formControlName="observaciones" />
+    </div>
+
+    <h3>Detalles del pedido</h3>
+    <div formArrayName="detalles" style="display:flex; flex-direction:column; gap:0.5rem;">
+      @for (grupo of detalles.controls; track $index) {
+        <div [formGroupName]="$index" style="display:grid; grid-template-columns:1.2fr 1.5fr 1fr 0.6fr 0.8fr auto; gap:0.5rem;">
+          <select formControlName="idProducto">
+            <option [ngValue]="null">Producto (opcional)</option>
+            @for (p of productos(); track p.idProducto) {
+              <option [ngValue]="p.idProducto">{{ p.nombre }} - {{ p.caracteristicas }}</option>
+            }
+          </select>
+          <input placeholder="Diseño *" formControlName="descripcionDiseno" />
+          <input placeholder="Características" formControlName="caracteristicas" />
+          <input type="number" placeholder="Cant." formControlName="cantidad" />
+          <input type="number" step="0.01" placeholder="Precio" formControlName="precio" />
+          <button type="button" (click)="quitarDetalle($index)">X</button>
+        </div>
+      }
+    </div>
+
+    <button type="button" (click)="agregarDetalle()" style="align-self:flex-start;">Agregar detalle</button>
+
+    <div style="display:flex; gap:0.75rem;">
+      <button type="submit">Guardar Pedido</button>
+      <a routerLink="/pedidos">Cancelar</a>
+    </div>
+  </form>
+</div>
