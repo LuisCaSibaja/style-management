@@ -17,8 +17,9 @@ export class ClienteService {
         return this.http.get<Cliente[]>(this.apiUrl);
     }
 
-    obtenerPorCedula(cedula: string): Observable<Cliente> {
-        return this.http.get<Cliente>(`${this.apiUrl}/cedula/${cedula}`);
+
+    obtenerPorCedula(cedula: string): Observable<Cliente[]> {
+        return this.http.get<Cliente[]>(`${this.apiUrl}/cedula/${cedula}`);
     }
 
     registrar(cliente: Cliente): Observable<Cliente> {

@@ -12,7 +12,8 @@ export const routes: Routes = [
       { path: 'login', component: LoginComponent },
       { path: 'clientes', component: ClientesComponent, canActivate: [authGuard]  },
       { path: 'pedidos', component: PedidosComponent, canActivate: [authGuard]  },
-      { path: 'pedidos-form', component: PedidoFormComponent, canActivate: [authGuard]  },
+      { path: 'pedidos/nuevo', component: PedidoFormComponent, canActivate: [authGuard] },
+      { path: 'pedidos/:id/editar', component: PedidoFormComponent, canActivate: [authGuard] },
       { path: 'productos', component: ProductosComponent, canActivate: [authGuard]  },
       // canActivate: [authGuard]
       { path: '**', redirectTo: 'login' }

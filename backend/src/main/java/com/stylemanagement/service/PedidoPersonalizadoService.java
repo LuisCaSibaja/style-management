@@ -52,6 +52,7 @@ public class PedidoPersonalizadoService {
                 Producto producto = productoRepository.findById(d.getProducto().getIdProducto())
                         .orElseThrow(() -> new RecursoNoEncontradoException(
                                 "Producto no encontrado con ID: " + d.getProducto().getIdProducto()));
+                producto.setStock(producto.getStock()-d.getCantidad());
                 d.setProducto(producto);
             } else {
                 d.setProducto(null);

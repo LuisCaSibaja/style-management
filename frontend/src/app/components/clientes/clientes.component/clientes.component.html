@@ -1,1 +1,31 @@
-<p>clientes.component works!</p>
+<div style="padding:1.5rem; max-width:900px; margin:auto;">
+  <h2>Gestión de Clientes</h2>
+
+  @if (msgError()) { <p style="color:#b91c1c;">{{ msgError() }}</p> }
+  @if (mensajeExito()) { <p style="color:#15803d;">{{ mensajeExito() }}</p> }
+
+  <form [formGroup]="form" (ngSubmit)="registrar()" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.75rem; margin-bottom:1.5rem;">
+    <input placeholder="Nombre completo *" formControlName="nombre" />
+    <input placeholder="Cédula (9 dígitos) *" formControlName="cedula" maxlength="9" />
+    <input placeholder="Teléfono *" formControlName="telefono" />
+    <input type="email" placeholder="Correo electrónico *" formControlName="correo" />
+    <button type="submit" style="grid-column:span 2; justify-self:start;">Registrar Cliente</button>
+  </form>
+
+  <table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;">
+    <thead>
+      <tr><th>ID</th><th>Nombre</th><th>Cédula</th><th>Teléfono</th><th>Correo</th></tr>
+    </thead>
+    <tbody>
+      @for (c of clientes(); track c.idCliente) {
+        <tr>
+          <td>{{ c.idCliente }}</td>
+          <td>{{ c.nombre }}</td>
+          <td>{{ c.cedula }}</td>
+          <td>{{ c.telefono }}</td>
+          <td>{{ c.correo }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

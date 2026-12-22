@@ -20,22 +20,19 @@ export class PedidoService {
         sort?: string;//Pageable
     }): Observable<PageResponse<PedidoResponse>> {
         let params = new HttpParams()
-            
+                            .set('page', (filtros.page ?? 0).toString())
+                            .set('size', (filtros.size ?? 10).toString())
+                            .set('sort', filtros.sort ?? 'fechaEntrega,asc');
+
         if (filtros.estado) {
             params = params.set('estado', filtros.estado);
         }
-
         if (filtros.idCliente) {
             params = params.set('idCliente', filtros.idCliente.toString());
         }
-
         if (filtros.fechaEntrega) {
             params = params.set('fechaEntrega', filtros.fechaEntrega);
         }
-
-        params = params.set('page', (filtros.page ?? 0).toString())
-                        .set('size', (filtros.size ?? 10).toString())
-                        .set('sort', filtros.sort ?? 'fechaEntrega,asc');
 
         return this.http.get<PageResponse<PedidoResponse>>(this.apiUrl, { params });
     }
