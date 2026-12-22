@@ -1,1 +1,57 @@
-<p>pedidos.component works!</p>
+<div style="padding:1.5rem; max-width:1100px; margin:auto;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+    <h2>Pedidos Personalizados</h2>
+    <a routerLink="/pedidos/nuevo">+ Nuevo Pedido</a>
+  </div>
+
+  @if (msgError()) { <p style="color:#b91c1c;">{{ msgError() }}</p> }
+
+  <div style="display:flex; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap;">
+    <select [(ngModel)]="filtroEstado" (change)="cargarPedidos(0)">
+      <option value="">Todos los estados</option>
+      @for (e of estados; track e) {
+        <option [value]="e">{{ e }}</option>
+      }
+    </select>
+
+    <input type="date" [(ngModel)]="filtroFecha" (change)="cargarPedidos(0)" />
+
+    <select [(ngModel)]="orden" (change)="cargarPedidos(0)">
+      <option value="fechaEntrega,asc">Entrega (próxima primero)</option>
+      <option value="fechaEntrega,desc">Entrega (lejana primero)</option>
+      <option value="precioTotal,desc">Precio (mayor a menor)</option>
+    </select>
+  </div>
+
+  <table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;">
+    <thead>
+      <tr>
+        <th>#</th><th>Cliente</th><th>Entrega</th><th>Estado</th><th>Total</th><th>Versión</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of pedidos(); track p.idPedido) {
+        <tr>
+          <td>{{ p.idPedido }}</td>
+          <td>{{ p.nombreCliente }}</td>
+          <td>{{ p.fechaEntrega }}</td>
+          <td>{{ p.estado }}</td>
+          <td>₡{{ p.precioTotal }}</td>
+          <td>v{{ p.version }}</td>
+          <td>
+            <a [routerLink]="['/pedidos', p.idPedido, 'editar']">Editar</a>
+            @if (p.estado !== 'CANCELADO' && p.estado !== 'ENTREGADO') {
+              <button (click)="cancelar(p)" style="margin-left:0.5rem;">Cancelar</button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div style="display:flex; gap:1rem; align-items:center; margin-top:1rem;">
+    <button [disabled]="paginaActual() === 0" (click)="cargarPedidos(paginaActual() - 1)">Anterior</button>
+    <span>Página {{ paginaActual() + 1 }} de {{ totalPaginas() || 1 }} ({{ totalElementos() }} pedidos)</span>
+    <button [disabled]="paginaActual() + 1 >= totalPaginas()" (click)="cargarPedidos(paginaActual() + 1)">Siguiente</button>
+  </div>
+</div>
