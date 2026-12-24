@@ -1,0 +1,57 @@
+.pedidos-container {
+  padding: 1.5rem;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.pedidos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.msg-error {
+  color: #b91c1c;
+}
+
+.pedidos-filtros {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.filtro-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.filtro-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pedidos-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pedidos-table th,
+.pedidos-table td {
+  border: 1px solid #000;
+  padding: 8px;
+}
+
+.btn-cancelar {
+  margin-left: 0.5rem;
+}
+
+.paginacion {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+}

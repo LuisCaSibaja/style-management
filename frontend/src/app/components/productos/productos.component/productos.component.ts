@@ -15,7 +15,7 @@ import { AuthService } from '../../../services/auth.service';
 export class ProductosComponent implements OnInit {
   private readonly form = inject(FormBuilder);
   private readonly productoService = inject(ProductoService);
-  private readonly authService = inject(AuthService);
+  protected readonly authService = inject(AuthService);
 
   readonly productos = signal<Producto[]>([]);
   readonly editandoId = signal<number | null>(null);
@@ -75,8 +75,8 @@ export class ProductosComponent implements OnInit {
   //elimina un producto, si el id es null no hace nada
   eliminar(p: Producto): void {
     if(!p.idProducto) return;
-    if(!confirm('¿Estás seguro de eliminar este producto "${p.nombre}"??')) return;
-
+    if (!confirm(`¿Estás seguro de eliminar este producto "${p.nombre}"?`)) return;
+    
     this.error.set(null);
     this.exito.set(null);
     this.productoService.eliminar(p.idProducto).subscribe({

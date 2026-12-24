@@ -1,0 +1,55 @@
+.pedido-form-container {
+  padding: 1.5rem;
+  max-width: 900px;
+  margin: auto;
+}
+
+.msg-error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.pedido-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.detalles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.detalle-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr 1fr 0.6fr 0.8fr auto;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.btn-agregar {
+  align-self: flex-start;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+}

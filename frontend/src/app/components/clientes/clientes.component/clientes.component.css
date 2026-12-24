@@ -1,0 +1,47 @@
+.clientes-container {
+  padding: 1.5rem;
+  max-width: 900px;
+  margin: auto;
+}
+
+.msg-error {
+  color: #b91c1c;
+}
+
+.msg-exito {
+  color: #15803d;
+}
+
+.clientes-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.btn-registrar {
+  grid-column: span 2;
+  justify-self: start;
+}
+
+.clientes-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.clientes-table th,
+.clientes-table td {
+  border: 1px solid #000;
+  padding: 8px;
+}

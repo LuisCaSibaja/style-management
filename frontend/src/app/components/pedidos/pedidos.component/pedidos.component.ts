@@ -26,7 +26,7 @@ export class PedidosComponent implements OnInit {
 
   filtroEstado: EstadoPedido | '' = '';
   filtroFecha = '';
-  orden = 'fechaEntrega,asc';
+  filtroIdCliente: number | null = null;
 
   readonly estados: EstadoPedido[] = [
     'PENDIENTE', 'EN_DISEÑO', 'EN_PRODUCCIÓN', 'LISTO_PARA_ENTREGAR', 'ENTREGADO', 'CANCELADO'
@@ -41,10 +41,10 @@ export class PedidosComponent implements OnInit {
 
     this.pedidoService.obtenerPedidosFiltrados({
       estado: this.filtroEstado,
+      idCliente: this.filtroIdCliente,
       fechaEntrega: this.filtroFecha,
       page: pagina,
-      size: 10,
-      sort: this.orden
+      size: 10
     }).subscribe({
       next: (resp) => {
         this.pedidos.set(resp.content);
@@ -52,7 +52,10 @@ export class PedidosComponent implements OnInit {
         this.totalPaginas.set(resp.totalPages);
         this.totalElementos.set(resp.totalElements);
       },
-      error: () => this.msgError.set('Error al cargar pedidos.')
+      error: (err: HttpErrorResponse) => {
+        console.error('Error al cargar pedidos:', err);
+        this.msgError.set(err.error?.mensaje ?? `Error al cargar pedidos (HTTP ${err.status}).`);
+      }
     });
 
   }
