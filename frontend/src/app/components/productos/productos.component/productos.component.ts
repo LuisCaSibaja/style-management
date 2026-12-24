@@ -88,7 +88,8 @@ export class ProductosComponent implements OnInit {
         if (err.status === 403) {
           this.error.set('No tienes permisos para eliminar productos (solo ADMIN, eres un EMPLEADO).');
         } else {
-          this.error.set('No se pudo eliminar el producto.');
+          //this.error.set('No se pudo eliminar el producto.');
+          this.error.set(err.error?.mensaje ?? 'No se pudo eliminar el producto.');
         }
       }
     });

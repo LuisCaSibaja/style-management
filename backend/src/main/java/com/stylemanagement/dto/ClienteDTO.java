@@ -11,6 +11,7 @@ public class ClienteDTO {
     @NotBlank(message = "El nombre es obligatorio")
     private String nombre;
     
+    @NotBlank(message = "La cédula es obligatoria")
     @Size(min = 9, max = 9, message = "La cédula debe tener 9 dígitos") 
     private String cedula;
 
