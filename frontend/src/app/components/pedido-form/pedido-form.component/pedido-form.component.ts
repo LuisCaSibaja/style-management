@@ -72,7 +72,7 @@ export class PedidoFormComponent {
             this.agregarDetalle(d.idProducto ?? null, d.descripcionDiseno, d.caracteristicas ?? '', d.cantidad, d.precio)
           );
         },
-        error: () => this.msgError.set('No se pudo cargar el pedido.')
+        error: (err: HttpErrorResponse) => this.msgError.set(err.error?.mensaje ?? 'No se pudo cargar el pedido.')
       });
     } else {
       this.agregarDetalle();
@@ -132,7 +132,8 @@ export class PedidoFormComponent {
       error: (err: HttpErrorResponse) => {
         if (err.status === 409) {
           this.msgError.set(
-            'Conflicto de concurrencia (HTTP 409): otro usuario modificó este pedido. Recarga la página.'
+            err.error?.mensaje ??
+              'Conflicto de concurrencia (HTTP 409): otro usuario modificó este pedido. Recarga la página.'
           );
         } else {
           this.msgError.set(err.error?.mensaje ?? 'Error al guardar el pedido.');

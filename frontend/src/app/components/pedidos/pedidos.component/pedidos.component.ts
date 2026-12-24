@@ -70,7 +70,7 @@ export class PedidosComponent implements OnInit {
       next: () => this.cargarPedidos(this.paginaActual()),
       error: (err: HttpErrorResponse) => {
         if (err.status === 409) {
-          this.msgError.set('El pedido fue modificado por otro usuario. Recarga la lista. (diferente version)');
+          this.msgError.set(err.error?.mensaje ??'El pedido fue modificado por otro usuario. Recarga la lista. (diferente version)');
         } else {
           this.msgError.set('No se pudo cancelar el pedido.');
         }

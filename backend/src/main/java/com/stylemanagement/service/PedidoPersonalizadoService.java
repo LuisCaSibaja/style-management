@@ -2,10 +2,13 @@ package com.stylemanagement.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -77,9 +80,22 @@ public class PedidoPersonalizadoService {
         return pedidoPersonalizadoRepository.save(pedido);
     }
     
-    //paginación y N+1
+    //paginación, filtros dinámicos combinables y sin N+1
     public Page<PedidoPersonalizado> buscarConFiltros(EstadoPedido estado, Long idCliente, LocalDate fechaEntrega, Pageable pageable) {
-        return pedidoPersonalizadoRepository.buscarConFiltros(estado, idCliente, fechaEntrega, pageable);
+        Specification<PedidoPersonalizado> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            if (estado != null) {
+                predicates.add(cb.equal(root.get("estado"), estado));
+            }
+            if (idCliente != null) {
+                predicates.add(cb.equal(root.get("cliente").get("idCliente"), idCliente));
+            }
+            if (fechaEntrega != null) {
+                predicates.add(cb.equal(root.get("fechaEntrega"), fechaEntrega));
+            }
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+        return pedidoPersonalizadoRepository.findAll(spec, pageable);
     }
 
     //trae el pedido, con su cliente, detalles y productos en 1 sola consulta SQL

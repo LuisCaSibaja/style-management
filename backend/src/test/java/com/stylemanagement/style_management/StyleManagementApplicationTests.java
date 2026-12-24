@@ -178,7 +178,7 @@ class StyleManagementApplicationTests {
 		//act
         //consulta con 1 registro por página
         hibernateStats.clear();
-        Page<PedidoPersonalizado> pagina1 = pedidoRepository.buscarConFiltros(
+        Page<PedidoPersonalizado> pagina1 = pedidoService.buscarConFiltros(
                 null, null, null,
                 PageRequest.of(0, 1, Sort.by("fechaEntrega").ascending()));
 
@@ -192,13 +192,13 @@ class StyleManagementApplicationTests {
             p.setFechaEntrega(LocalDate.of(2026, 12, 20).plusDays(i % 10));
             p.setEstado(i % 2 == 0 ? EstadoPedido.PENDIENTE : EstadoPedido.EN_DISEÑO);
             p.setObservaciones("Pedido prueba " + i);
-            p.setPrecioTotal(new BigDecimal("10000.00"));
+            p.setPrecioTotal(new BigDecimal("10000.00").add(BigDecimal.valueOf(i * 100L)));
             pedidoRepository.save(p);
         }
 
         //consulta con 50 registros en la página (accediendo a p.getCliente().getNombre())
         hibernateStats.clear();
-        Page<PedidoPersonalizado> pagina50 = pedidoRepository.buscarConFiltros(
+        Page<PedidoPersonalizado> pagina50 = pedidoService.buscarConFiltros(
                 null, null, null,
                 PageRequest.of(0, 50, Sort.by("fechaEntrega").ascending()));
         
@@ -213,6 +213,30 @@ class StyleManagementApplicationTests {
         //si hubiera N+1, con 50 registros haría ~51 consultas
         assertThat(consultasCon50).isEqualTo(consultasCon1);
         assertThat(consultasCon50).isLessThanOrEqualTo(2);
+
+        //consulta con los 3 filtros combinados (estado + idCliente + fechaEntrega) y ordenamiento descendente por precio
+        hibernateStats.clear();
+        LocalDate fechaBuscada = LocalDate.of(2026, 12, 22);
+        Page<PedidoPersonalizado> filtrados = pedidoService.buscarConFiltros(
+                EstadoPedido.PENDIENTE,
+                cliente.getIdCliente(),
+                fechaBuscada,
+                PageRequest.of(0, 10, Sort.by("precioTotal").descending()));
+
+        assertThat(filtrados.getContent()).isNotEmpty();
+        filtrados.getContent().forEach(p -> {
+            assertThat(p.getEstado()).isEqualTo(EstadoPedido.PENDIENTE);
+            assertThat(p.getCliente().getIdCliente()).isEqualTo(cliente.getIdCliente());
+            assertThat(p.getFechaEntrega()).isEqualTo(fechaBuscada);
+            assertThat(p.getCliente().getNombre()).isNotBlank();
+        });
+        assertThat(hibernateStats.getPrepareStatementCount()).isLessThanOrEqualTo(2);
+
+        //filtro individual solo por fecha de entrega (verifica que PostgreSQL no falle con parámetros null)
+        Page<PedidoPersonalizado> soloFecha = pedidoService.buscarConFiltros(
+                null, null, fechaBuscada,
+                PageRequest.of(0, 10, Sort.by("fechaEntrega").ascending()));
+        assertThat(soloFecha.getContent()).isNotEmpty();
     }
 
 
