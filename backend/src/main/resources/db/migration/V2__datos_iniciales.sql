@@ -21,7 +21,7 @@ INSERT INTO cliente (nombre, cedula, telefono, correo) VALUES
 -- pedidos personalizados de ejemplo
 INSERT INTO pedido_personalizado (id_cliente, fecha_entrega, estado, observaciones, precio_total, version) VALUES
 (1, '2026-12-22', 'PENDIENTE',   'Entregar en la tarde', 10000.00, 0),
-(2, '2026-12-24', 'EN_DISEÑO',   'Revisar arte antes de imprimir', 18500.00, 0);
+(2, '2026-12-24', 'EN_DISEÑO',   'Revisar arte antes de imprimir', 15500.00, 0);
 
 -- detalles de los pedidos
 INSERT INTO detalle_pedido (id_pedido, id_producto, descripcion_diseno, caracteristicas, cantidad, precio) VALUES

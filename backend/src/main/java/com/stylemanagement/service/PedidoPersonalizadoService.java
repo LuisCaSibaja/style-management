@@ -52,7 +52,15 @@ public class PedidoPersonalizadoService {
                 Producto producto = productoRepository.findById(d.getProducto().getIdProducto())
                         .orElseThrow(() -> new RecursoNoEncontradoException(
                                 "Producto no encontrado con ID: " + d.getProducto().getIdProducto()));
-                producto.setStock(producto.getStock()-d.getCantidad());
+                
+                if (producto.getStock() < d.getCantidad()) {
+                    throw new ConflictoException(
+                        "Stock insuficiente para '" + producto.getNombre()
+                        + "'. Disponible: " + producto.getStock()
+                        + ", solicitado: " + d.getCantidad()
+                    );
+                }
+                producto.setStock(producto.getStock() - d.getCantidad());
                 d.setProducto(producto);
             } else {
                 d.setProducto(null);
@@ -68,15 +76,9 @@ public class PedidoPersonalizadoService {
 
         return pedidoPersonalizadoRepository.save(pedido);
     }
-
-    
-    /*public PedidoPersonalizado buscarPorId(Long id) {
-        return pedidoPersonalizadoRepository.findById(id)
-                .orElseThrow(() -> new RecursoNoEncontradoException("Pedido con id " + id + " no encontrado."));
-    }*/
     
     //paginación y N+1
-    public Page<PedidoPersonalizado> buscarConFiltros(EstadoPedido estado,Long idCliente, LocalDate fechaEntrega, Pageable pageable) {
+    public Page<PedidoPersonalizado> buscarConFiltros(EstadoPedido estado, Long idCliente, LocalDate fechaEntrega, Pageable pageable) {
         return pedidoPersonalizadoRepository.buscarConFiltros(estado, idCliente, fechaEntrega, pageable);
     }
 
@@ -101,6 +103,15 @@ public class PedidoPersonalizadoService {
         }
         
         if(nuevosDetalles != null && !nuevosDetalles.isEmpty()){
+            //regresar el stock de los detalles anteriores antes de limpiarlos
+            //es como un stock temporal
+            for (DetallePedido detalleAnterior : existentePedido.getDetalles()) {
+                if (detalleAnterior.getProducto() != null) {
+                    Producto prodAnterior = detalleAnterior.getProducto();
+                    prodAnterior.setStock(prodAnterior.getStock() + detalleAnterior.getCantidad());
+                }
+            }
+
             existentePedido.limpiarDetalles();
             BigDecimal total = BigDecimal.ZERO;
 
@@ -110,6 +121,15 @@ public class PedidoPersonalizadoService {
                     Producto producto = productoRepository.findById(d.getProducto().getIdProducto())
                             .orElseThrow(() -> new RecursoNoEncontradoException(
                                     "Producto no encontrado con ID: " + d.getProducto().getIdProducto()));
+                    
+                    if (producto.getStock() < d.getCantidad()) {
+                        throw new ConflictoException(
+                            "Stock insuficiente para '" + producto.getNombre()
+                            + "'. Disponible: " + producto.getStock()
+                            + ", solicitado: " + d.getCantidad()
+                        );
+                    }
+                    producto.setStock(producto.getStock() - d.getCantidad());
                     d.setProducto(producto);
                 } else {
                     d.setProducto(null);

@@ -179,8 +179,8 @@ class StyleManagementApplicationTests {
         //consulta con 1 registro por página
         hibernateStats.clear();
         Page<PedidoPersonalizado> pagina1 = pedidoRepository.buscarConFiltros(
-											null, null, null,
-											PageRequest.of(0, 1, Sort.by("fechaEntrega").ascending()));
+                null, null, null,
+                PageRequest.of(0, 1, Sort.by("fechaEntrega").ascending()));
 
         pagina1.getContent().forEach(p -> assertThat(p.getCliente().getNombre()).isNotBlank());
         long consultasCon1 = hibernateStats.getPrepareStatementCount();

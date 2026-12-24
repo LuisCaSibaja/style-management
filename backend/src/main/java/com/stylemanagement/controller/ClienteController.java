@@ -39,7 +39,7 @@ public class ClienteController {
         return toDTO(clienteService.buscarClientePorId(id));
     }
 
-    @GetMapping("/cedula/{id}")
+    @GetMapping("/cedula/{cedula}")
     public List<ClienteDTO> obtenerPorCedula(@PathVariable String cedula) {
         return clienteService.buscarPorCedula(cedula).stream().map(this::toDTO).toList();
     }

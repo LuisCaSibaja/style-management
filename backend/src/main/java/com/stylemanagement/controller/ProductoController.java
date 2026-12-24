@@ -42,12 +42,12 @@ public class ProductoController {
         return toDTO(productoService.buscarProductoPorId(id));
     }
 
-    @GetMapping("/categoria/{id}")
+    @GetMapping("/categoria/{categoria}")
     public List<ProductoDTO> obtenerPorCategoria(@PathVariable String categoria) {
         return productoService.buscarPorCategoria(categoria).stream().map(this::toDTO).toList();
     }
 
-    @GetMapping("/nombre/{id}")
+    @GetMapping("/nombre/{nombre}")
     public List<ProductoDTO> obtenerPorNombre(@PathVariable String nombre) {
         return productoService.buscarPorNombre(nombre).stream().map(this::toDTO).toList();
     }

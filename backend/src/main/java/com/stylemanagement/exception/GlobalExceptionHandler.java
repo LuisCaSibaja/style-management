@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -67,5 +68,15 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<?> manejarNoAutenticado(AuthenticationException ex) {
         return construirRespuesta(HttpStatus.UNAUTHORIZED, "Usuario o contraseña incorrectos.");
+    }
+
+    // HTTP 409 para violaciones de integridad de datos (por ejemplo, eliminar un cliente que tiene pedidos) o eliminar un producto ya usado en un pedido
+    //Si no se usa esto debe salir error de servidor HTTP 500, pero con esto se puede manejar y dar un mensaje más entendible al usuario
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<?> manejarIntegridadDatos(DataIntegrityViolationException ex) {
+        return construirRespuesta(
+                HttpStatus.CONFLICT,
+                "No se puede eliminar o modificar el registro porque está siendo utilizado por otro dato (por ejemplo, un pedido existente)."
+        );
     }
 }
