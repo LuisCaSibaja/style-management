@@ -11,11 +11,11 @@
     </div>
     <div class="form-field">
       <label for="cliente-cedula">Cédula (9 dígitos) *</label>
-      <input id="cliente-cedula" placeholder="Ejemplo: 000000000"formControlName="cedula" maxlength="9" />
+      <input id="cliente-cedula" placeholder="Ejemplo: 000000000" formControlName="cedula" maxlength="9" />
     </div>
     <div class="form-field">
       <label for="cliente-telefono">Teléfono *</label>
-      <input id="cliente-telefono" placeholder="Ejemplo: 0000-0000" formControlName="telefono" maxlength="9"/>
+      <input id="cliente-telefono" placeholder="Ejemplo: 0000-0000" formControlName="telefono" maxlength="9" />
     </div>
     <div class="form-field">
       <label for="cliente-correo">Correo electrónico *</label>
@@ -29,7 +29,7 @@
       <tr><th>ID</th><th>Nombre</th><th>Cédula</th><th>Teléfono</th><th>Correo</th></tr>
     </thead>
     <tbody>
-      @for (c of clientes(); track c.idCliente) {
+      @for (c of clientesPaginados(); track c.idCliente) {
         <tr>
           <td>{{ c.idCliente }}</td>
           <td>{{ c.nombre }}</td>
@@ -40,4 +40,10 @@
       }
     </tbody>
   </table>
+
+  <div class="paginacion">
+    <button [disabled]="paginaActual() <= 1" (click)="cambiarPagina(paginaActual() - 1)">Anterior</button>
+    <span>Página {{ paginaActual() }} de {{ totalPaginas() }} ({{ clientes().length }} clientes)</span>
+    <button [disabled]="paginaActual() >= totalPaginas()" (click)="cambiarPagina(paginaActual() + 1)">Siguiente</button>
+  </div>
 </div>

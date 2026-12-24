@@ -26,6 +26,16 @@
       <label for="filtro-id-cliente">ID Cliente</label>
       <input id="filtro-id-cliente" type="number" min="1" [ngModel]="filtroIdCliente" (ngModelChange)="filtroIdCliente = $event; cargarPedidos(0)" />
     </div>
+
+    <div class="filtro-field">
+      <label for="filtro-orden">Ordenar por</label>
+      <select id="filtro-orden" [ngModel]="orden" (ngModelChange)="orden = $event; cargarPedidos(0)">
+        <option value="fechaEntrega,asc">Entrega (próxima primero)</option>
+        <option value="fechaEntrega,desc">Entrega (lejana primero)</option>
+        <option value="precioTotal,desc">Precio (mayor a menor)</option>
+        <option value="precioTotal,asc">Precio (menor a mayor)</option>
+      </select>
+    </div>
   </div>
 
   <table class="pedidos-table">

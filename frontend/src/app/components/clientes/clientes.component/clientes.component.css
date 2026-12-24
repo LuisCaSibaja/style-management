@@ -45,3 +45,10 @@
   border: 1px solid #000;
   padding: 8px;
 }
+
+.paginacion {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+}

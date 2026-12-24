@@ -27,6 +27,7 @@ export class PedidosComponent implements OnInit {
   filtroEstado: EstadoPedido | '' = '';
   filtroFecha = '';
   filtroIdCliente: number | null = null;
+  orden = 'fechaEntrega,asc';
 
   readonly estados: EstadoPedido[] = [
     'PENDIENTE', 'EN_DISEÑO', 'EN_PRODUCCIÓN', 'LISTO_PARA_ENTREGAR', 'ENTREGADO', 'CANCELADO'
@@ -44,7 +45,8 @@ export class PedidosComponent implements OnInit {
       idCliente: this.filtroIdCliente,
       fechaEntrega: this.filtroFecha,
       page: pagina,
-      size: 10
+      size: 10,
+      sort: this.orden
     }).subscribe({
       next: (resp) => {
         this.pedidos.set(resp.content);

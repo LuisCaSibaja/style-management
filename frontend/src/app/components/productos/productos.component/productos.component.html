@@ -42,7 +42,7 @@
       </tr>
     </thead>
     <tbody>
-      @for (p of productos(); track p.idProducto) {
+      @for (p of productosPaginados(); track p.idProducto) {
         <tr>
           <td>{{ p.idProducto }}</td>
           <td>{{ p.nombre }}</td>
@@ -60,4 +60,10 @@
       }
     </tbody>
   </table>
+
+  <div class="paginacion">
+    <button [disabled]="paginaActual() <= 1" (click)="cambiarPagina(paginaActual() - 1)">Anterior</button>
+    <span>Página {{ paginaActual() }} de {{ totalPaginas() }} ({{ productos().length }} productos)</span>
+    <button [disabled]="paginaActual() >= totalPaginas()" (click)="cambiarPagina(paginaActual() + 1)">Siguiente</button>
+  </div>
 </div>
